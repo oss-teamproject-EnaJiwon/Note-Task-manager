@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { SiPinboard } from "react-icons/si";
-import { MdDeleteForever, MdRestore, MdEdit } from "react-icons/md";
+import { MdDeleteForever, MdRestore } from "react-icons/md";
 import { TiLockClosed, TiLockOpen } from "react-icons/ti";
 import { UseTodo } from "../../Context/TodosContext";
 import ConfirmModal from "../Common/Confirm";
@@ -54,8 +54,15 @@ function TodosCard({ todo, isRecycleBin }) {
   // Lock feature handlers
   const handleLockToggle = (e) => {
     e.stopPropagation();
-    toggleLock(todo.id);
-    setIsUnlocked(false);
+
+    if (!todo.isLocked) {
+      toggleLock(todo.id);
+      setIsUnlocked(false);
+    } else if (isUnlocked) {
+      setIsUnlocked(false);
+    } else {
+      setShowPinPrompt(true);
+    }
   };
 
   const handlePinToggle = (e) => {
@@ -68,7 +75,7 @@ function TodosCard({ todo, isRecycleBin }) {
       setShowPinPrompt(true);
       return;
     }
-    if (!isRecycleBin && window.innerWidth <= 550) {
+    if (!isRecycleBin && !todo.isCompleted) {
       openForm(todo);
     }
   };
@@ -99,7 +106,7 @@ function TodosCard({ todo, isRecycleBin }) {
           sm:min-w-[100px] md:min-w-[110px] lg:min-w-[140px] xl:min-w-[170px]
           animate-fadeIn
           ${todo.isCompleted ? "bg-[#78927A]/20 dark:bg-[#1e1e26]" : "bg-white dark:bg-[#25252f]"}
-          ${!isRecycleBin ? "hover:bg-[#DCE8DE] dark:hover:bg-[#25352d]" : "opacity-80 cursor-not-allowed"}
+          ${!isRecycleBin && !todo.isCompleted ? "hover:bg-[#DCE8DE] dark:hover:bg-[#25352d]" : "opacity-80 cursor-not-allowed"}
         `}
       >
         {/* Locked overlay — blurs content until PIN is entered */}
@@ -149,7 +156,7 @@ function TodosCard({ todo, isRecycleBin }) {
               type="button"
               onClick={handlePinToggle}
               title={todo.isPinned ? "고정 해제" : "상단 고정"}
-              className="absolute top-2 right-3 max-[550px]:right-2.5 cursor-pointer hover:scale-115 transition-transform duration-200"
+              className="absolute top-2 right-3 max-[550px]:right-2.5 z-10 cursor-pointer hover:scale-115 transition-transform duration-200"
             >
               {todo.isPinned ? (
                 <SiPinboard className="text-md text-[#D1AD68] transform scale-x-[-1]" />
@@ -195,7 +202,7 @@ function TodosCard({ todo, isRecycleBin }) {
           <div className="flex items-center gap-6 absolute right-0 bottom-0">
             {!isRecycleBin && (
               <div className="relative group">
-                {todo.isLocked ? (
+                {isHidden ? (
                   <TiLockClosed
                     onClick={handleLockToggle}
                     className="cursor-pointer text-md text-gray-600 hover:text-[#254F3C] hover:scale-120 transition-transform duration-200"
@@ -209,22 +216,6 @@ function TodosCard({ todo, isRecycleBin }) {
                 <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#254F3C] rounded-md shadow-[0px_0px_8px_2px_rgba(37,79,60,0.5)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
                   {isHidden ? "잠금 해제" : "잠금"}
                 </span>
-              </div>
-            )}
-
-            {!isRecycleBin && (
-              <div className="relative group">
-                {!todo.isCompleted && (
-                  <div>
-                    <MdEdit
-                      onClick={() => openForm(todo)}
-                      className="max-[550px]:hidden cursor-pointer text-md text-gray-600 hover:text-green-600 hover:scale-120 transition-transform duration-200"
-                    />
-                    <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#254F3C] rounded-md shadow-[0px_0px_8px_2px_rgba(37,79,60,0.5)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
-                      수정
-                    </span>
-                  </div>
-                )}
               </div>
             )}
 

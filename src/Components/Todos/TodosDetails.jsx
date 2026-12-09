@@ -11,9 +11,6 @@ import { FormatDate } from "../../hooks/FormateDate";
 
 function TodoDetails({ todo, softDelete }) {
 
-    // toggleLock pulled from context, same as togglePin — previously this
-    // was expected as a prop that TodoForm never actually passed, which
-    // crashed the app the moment "Lock" was clicked from this menu.
     const { togglePin, toggleLock } = UseTodo();
     const [showConfirm, setShowConfirm] = useState(false);
 
@@ -39,9 +36,10 @@ function TodoDetails({ todo, softDelete }) {
 
     const handleDownloadPdf = (todo) => {
         const doc = new jsPDF();
-        const content = `Title: ${todo.text}\n\nCreated At: ${todo.createdAt}\nLast Updated: ${todo.lastUpdateAt}`;
+        const taskTitle = todo.title || todo.text || "제목 없는 할 일";
+        const content = `Title: ${taskTitle}\n${todo.content ? `Content: ${todo.content}\n` : ""}\nCreated At: ${todo.createdAt}\nLast Updated: ${todo.lastUpdateAt}`;
         doc.text(content, 10, 10);
-        doc.save(`${todo.text || "제목 없는 할 일"}.pdf`);
+        doc.save(`${taskTitle}.pdf`);
     };
 
     return (
@@ -62,9 +60,7 @@ function TodoDetails({ todo, softDelete }) {
                     )}
                 </p>
 
-
                 {/* Lock / Unlock */}
-
                 <p onClick={handleLockToggle}
                     className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#DCE8DE] dark:hover:bg-white/10 rounded-md h-10 px-2 transition-all duration-200">
                     {todo?.isLocked ? <><TiLockOpen className="text-[#254F3C] dark:text-[#A9BDAA]" /> 잠금 해제 </> : <><TiLockClosed className="text-[#254F3C] dark:text-[#A9BDAA]" /> 잠금</>}

@@ -8,6 +8,8 @@ import { LuNotebook } from "react-icons/lu";
 import TodosSideBar from './TodosSidebar'
 import { useKeyboardShortcuts } from "../../hooks/useKeyboardShortcuts";
 import { TodoContext, TODO_CATEGORIES } from "../../Context/TodosContext" // ✅ TODO_CATEGORIES 추가
+import { isConnected, createEvent, updateEvent, deleteEvent } from "../../services/googleCalendar"; // ✅ 구글 캘린더 연동
+import { useGoogleCalendar } from "../../Context/GoogleCalendarContext"; // ✅ 연결 상태는 헤더 프로필 버튼과 공유
 
 function TodosApp() {
 
@@ -19,6 +21,9 @@ function TodosApp() {
     const [selectedCategory, setSelectedCategory] = useState("전체");
     const [searchInput, setSearchInput] = useState('');
     const [debouncedSearch, setDebouncedSearch] = useState('');
+    const [loaded, setLoaded] = useState(false);
+    const { googleConnected, markDisconnected } = useGoogleCalendar();
+    const syncedOnce = useRef(false);
     const [activeFolderView, setActiveFolderView] = useState(
         <div className="flex items-center gap-2 h-6">
             <LuNotebook /> 전체 할 일
@@ -45,6 +50,7 @@ function TodosApp() {
                 content: todo.content ?? '',
             })));
         }
+        setLoaded(true);
     }, []);
 
     // Save notes to local storage
@@ -52,25 +58,115 @@ function TodosApp() {
         localStorage.setItem('myTasks', JSON.stringify(todos));
     }, [todos]);
 
-    // CRUD logic
-    const addTodo = (todos) => {
-        setTodos(prevTodos => [{ id: Date.now(), ...todos }, ...prevTodos])
+    // ───────── Google Calendar sync helpers ─────────
+
+    // 캘린더 이벤트 ID를 할 일에 저장 (수정/삭제할 때 필요)
+    const saveEventId = (id, eventId) => {
+        setTodos(prev => prev.map(t => (t.id === id ? { ...t, calendarEventId: eventId } : t)));
+    };
+
+    // 이미 지워진 이벤트(404/410)는 성공으로 취급
+    const removeEvent = async (eventId) => {
+        try {
+            await deleteEvent(eventId);
+        } catch (e) {
+            if (e.status !== 404 && e.status !== 410) throw e;
+        }
+    };
+
+    const handleSyncError = (e) => {
+        console.error("Calendar sync failed", e);
+        if (e.status === 401) {
+            // 토큰 만료 -> 다시 연결 필요 (헤더 프로필 버튼이 다시 활성화됨)
+            markDisconnected();
+            alert("Google Calendar 연결이 만료되었어요. 오른쪽 위 프로필 버튼을 눌러 다시 연결해 주세요.");
+        }
+    };
+
+    // 할 일 한 건을 캘린더 상태에 맞추기
+    // - 마감일 있음 + 이벤트 있음 -> 수정 / 이벤트 없음 -> 생성
+    // - 마감일 없음 + 이벤트 있음 -> 삭제
+    const syncTodo = async (todo) => {
+        if (!isConnected()) return; // 연결 안 됐으면 건너뜀 (나중에 연결할 때 한꺼번에 올림)
+
+        try {
+            if (todo.dueDate) {
+                if (todo.calendarEventId) {
+                    try {
+                        await updateEvent(todo);
+                    } catch (e) {
+                        if (e.status === 404 || e.status === 410) {
+                            // 캘린더에서 직접 지운 경우 -> 새로 만들기
+                            const ev = await createEvent(todo);
+                            saveEventId(todo.id, ev.id);
+                        } else {
+                            throw e;
+                        }
+                    }
+                } else {
+                    const ev = await createEvent(todo);
+                    saveEventId(todo.id, ev.id);
+                }
+            } else if (todo.calendarEventId) {
+                await removeEvent(todo.calendarEventId);
+                saveEventId(todo.id, null);
+            }
+        } catch (e) {
+            handleSyncError(e);
+        }
+    };
+
+    // 구글 연결 직후(또는 연결된 상태로 Tasks 화면에 들어왔을 때) 한 번만:
+    // 연결 전에 만든 '마감일 있는 할 일'을 캘린더로 보내기
+    useEffect(() => {
+        if (!googleConnected) {
+            syncedOnce.current = false; // 연결이 풀리면 다음 연결 때 다시 실행
+            return;
+        }
+        if (!loaded || syncedOnce.current) return;
+        syncedOnce.current = true;
+
+        (async () => {
+            const unsynced = todos.filter(t => !t.isDeleted && t.dueDate && !t.calendarEventId);
+            for (const t of unsynced) {
+                await syncTodo(t);
+            }
+        })();
+    }, [googleConnected, loaded]);
+
+    // ───────── CRUD logic ─────────
+    const addTodo = (newTodo) => {
+        const todo = { id: Date.now(), calendarEventId: null, ...newTodo };
+        setTodos(prevTodos => [todo, ...prevTodos]);
+        syncTodo(todo);
     };
 
     const UpdateTodo = (id, updatedTodo) => {
+        const current = todos.find(t => t.id === id);
         setTodos(prevTodos =>
             prevTodos.map(todo =>
                 todo.id === id ? { ...todo, ...updatedTodo, lastUpdateAt: new Date().toISOString() } : todo
             )
         );
+        if (current) syncTodo({ ...current, ...updatedTodo });
     };
 
     const softDelTodo = (id) => {
+        const target = todos.find(t => t.id === id);
         setTodos(prevTodos => prevTodos.map(todo => todo.id === id ? { ...todo, isDeleted: true } : todo));
+
+        // 휴지통으로 가면 캘린더 일정도 지움 (복원하면 다시 생성됨)
+        if (target?.calendarEventId && isConnected()) {
+            removeEvent(target.calendarEventId)
+                .then(() => saveEventId(id, null))
+                .catch(handleSyncError);
+        }
     };
 
     const restoreTodo = (id) => {
+        const target = todos.find(t => t.id === id);
         setTodos(prevTodos => prevTodos.map(todo => todo.id === id ? { ...todo, isDeleted: false } : todo));
+        if (target) syncTodo({ ...target, isDeleted: false });
     };
 
     const togglePin = (id) => {
@@ -82,11 +178,22 @@ function TodosApp() {
     };
 
     const toggleComplete = (id) => {
+        const target = todos.find(t => t.id === id);
         setTodos(prevTodos => prevTodos.map(todo => todo.id === id ? { ...todo, isCompleted: !todo.isCompleted, completedAt: !todo.isCompleted ? new Date().toISOString():null, } : todo));
+
+        // 이미 캘린더에 올라간 할 일이면 제목에 ✅ 표시를 반영
+        if (target?.calendarEventId) {
+            syncTodo({ ...target, isCompleted: !target.isCompleted });
+        }
     }
 
     const permanentDelTodo = (id) => {
+        const target = todos.find(t => t.id === id);
         setTodos(prevTodos => prevTodos.filter(todo => todo.id !== id));
+
+        if (target?.calendarEventId && isConnected()) {
+            removeEvent(target.calendarEventId).catch(handleSyncError);
+        }
     };
 
     const openForm = (todo) => {
