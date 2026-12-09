@@ -16,7 +16,7 @@ function HeaderLogo({ activeTab }) {
   const fade = { transition: "fill 0.5s ease, stroke 0.5s ease" };
 
   return (
-    <div className="flex items-center gap-2.5 select-none shrink-0">
+    <div className="flex items-center gap-2.5 select-none shrink-0 ">
       <svg width="40" height="40" viewBox="0 0 40 40" fill="none" className="shrink-0">
         {/* 바깥 사각형 */}
         <path

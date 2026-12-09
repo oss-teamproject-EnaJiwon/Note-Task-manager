@@ -51,7 +51,7 @@ function TodosSideBar({ isOpen, onSelectFolder, todos }) {
             </div >
 
             {/* Sidebar menu */}
-            <div className="flex flex-col justify-between h-[100%] mt-15">
+            <div className="flex flex-col justify-between h-[90%] mt-15">
 
                 <ul>
                     {
@@ -73,7 +73,7 @@ function TodosSideBar({ isOpen, onSelectFolder, todos }) {
                 </ul >
 
                 {/* Footer links */}
-                < ul className="absolute bottom-2 left-0 max-[550px]:bottom-5 w-full border-t border-white/30" >
+                < ul className="max-[550px]:bottom-5 w-full border-t border-white/30" >
                     <li className="flex gap-6 max-[550px]:gap-6 pb-3 pt-3 justify-center">
                         <a href="https://github.com/22500178-stack" target="_blank" rel="noopener noreferrer"><FaGithubSquare className="hover:text-[#222] rounded max-[550px]:text-xl hover:scale-130 duration-150" /></a>
                         <a href="https://www.instagram.com/gwoni___" target="_blank" rel="noopener noreferrer"><FaInstagramSquare className="hover:text-[#e1306c] hover:bg-white rounded max-[550px]:text-xl hover:scale-130 duration-150" /></a>

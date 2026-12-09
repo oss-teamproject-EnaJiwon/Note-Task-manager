@@ -60,7 +60,7 @@ function AppShell() {
     <div className="min-h-screen flex flex-col bg-[#F7F7FB] dark:bg-[#0B0B10] transition-colors duration-300">
       {/* Header */}
       <header className="sticky top-0 z-30 bg-white/80 dark:bg-[#15151d]/80 backdrop-blur-md border-b border-black/5 dark:border-white/10 transition-colors duration-300">
-        <div className="flex items-center justify-between px-4 sm:px-6 h-16 max-w-6xl mx-auto w-full">
+        <div className="flex items-center justify-between pl-3 pr-5 sm:px-6 h-16 w-full">
           {/* Logo mark */}
           <HeaderLogo activeTab={activeTab} />
           {/* Segmented tab switcher */}
