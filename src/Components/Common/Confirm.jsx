@@ -40,7 +40,7 @@ function ConfirmModal({ isOpen, title, message, onCancel, onConfirm, classes, co
                                 onClick={onCancel}
                                 className="px-4 py-2 rounded-md border cursor-pointer border-gray-300 dark:border-white/10 bg-gray-100 dark:bg-white/5 text-gray-800 dark:text-gray-200 font-medium hover:bg-gray-200 dark:hover:bg-white/10 transition"
                             >
-                                Cancel
+                                취소
                             </button>
                             <button
                                 onClick={onConfirm}

@@ -41,7 +41,7 @@ function NoteDetails({ note, softDelete }) {
     const doc = new jsPDF();
     const content = `Title: ${note.title}\n\n${note.content}\n\nCreated At: ${note.createdAt}\nLast Updated: ${note.lastUpdateAt}`;
     doc.text(content, 10, 10);
-    doc.save(`${note.title || "Untitled Note"}.pdf`);
+    doc.save(`${note.title || "제목 없는 노트"}.pdf`);
   };
 
   return (
@@ -50,15 +50,15 @@ function NoteDetails({ note, softDelete }) {
 
         {/* Pin / Unpin */}
         <p onClick={handlePinToggle}
-          className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#f3e9ff] dark:hover:bg-white/10 hover:text-[#6949c1] dark:hover:text-[#a78bfa] rounded-md h-10 px-2 transition-all duration-200"
+          className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#E9DDCC] dark:hover:bg-white/10 hover:text-[#594437] dark:hover:text-[#D4BFA5] rounded-md h-10 px-2 transition-all duration-200"
         >
           {note?.isPinned ? (
             <>
-              <RiUnpinLine className="text-[#6949c1] dark:text-[#a78bfa]" /> Unpin
+              <RiUnpinLine className="text-[#594437] dark:text-[#D4BFA5]" /> 고정 해제 
             </>
           ) : (
             <>
-              <SiPinboard className="text-[#6949c1] dark:text-[#a78bfa] transform scale-x-[-1]" /> Pin
+              <SiPinboard className="text-[#594437] dark:text-[#D4BFA5] transform scale-x-[-1]" /> 상단 고정
             </>
           )}
         </p>
@@ -66,27 +66,27 @@ function NoteDetails({ note, softDelete }) {
         {/* Lock / Unlock */}
 
         <p onClick={handleLockToggle}
-          className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#f3e9ff] dark:hover:bg-white/10 rounded-md h-10 px-2 transition-all duration-200">
-          {note?.isLocked ? <><TiLockOpen className="text-[#6949c1] dark:text-[#a78bfa]" /> Unlock</> : <><TiLockClosed className="text-[#6949c1] dark:text-[#a78bfa]" /> Lock</>}
+          className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#E9DDCC] dark:hover:bg-white/10 rounded-md h-10 px-2 transition-all duration-200">
+          {note?.isLocked ? <><TiLockOpen className="text-[#594437] dark:text-[#D4BFA5]" /> 잠금 해제</> : <><TiLockClosed className="text-[#594437] dark:text-[#D4BFA5]" /> 잠금</>}
         </p>
 
         {/* Download Button */}
-        <p className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#f3e9ff] dark:hover:bg-white/10 hover:text-[#6949c1] dark:hover:text-[#a78bfa] rounded-md h-10 px-2 transition-all duration-200"
+        <p className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#E9DDCC] dark:hover:bg-white/10 hover:text-[#594437] dark:hover:text-[#D4BFA5] rounded-md h-10 px-2 transition-all duration-200"
           onClick={() => handleDownloadPdf(note)}
         >
-          <HiOutlineDownload className="text-[#6949c1] dark:text-[#a78bfa]" /> Download
+          <HiOutlineDownload className="text-[#594437] dark:text-[#D4BFA5]" /> 다운로드
         </p>
 
         {/* Created / Updated */}
-        <p className="text-sm text-gray-800 dark:text-gray-200 font-semibold flex flex-col hover:bg-[#f3e9ff] dark:hover:bg-white/10 hover:text-[#6949c1] dark:hover:text-[#a78bfa] rounded-md h-10 px-2 transition-all duration-200">
-          Created at:
+        <p className="text-sm text-gray-800 dark:text-gray-200 font-semibold flex flex-col hover:bg-[#E9DDCC] dark:hover:bg-white/10 hover:text-[#594437] dark:hover:text-[#D4BFA5] rounded-md h-10 px-2 transition-all duration-200">
+          생성일:
           <span className="font-normal text-[11px] text-gray-500 dark:text-gray-400">
             {FormatDate(note?.createdAt)}
           </span>
         </p>
 
-        <p className="text-sm text-gray-800 dark:text-gray-200 font-semibold flex flex-col hover:bg-[#f3e9ff] dark:hover:bg-white/10 hover:text-[#6949c1] dark:hover:text-[#a78bfa] rounded-md h-10 px-2 transition-all duration-200">
-          Last updated:
+        <p className="text-sm text-gray-800 dark:text-gray-200 font-semibold flex flex-col hover:bg-[#E9DDCC] dark:hover:bg-white/10 hover:text-[#594437] dark:hover:text-[#D4BFA5] rounded-md h-10 px-2 transition-all duration-200">
+          최종 수정일:
           <span className="font-normal text-[11px] text-gray-500 dark:text-gray-400">
             {FormatDate(note?.lastUpdateAt)}
           </span>
@@ -105,10 +105,10 @@ function NoteDetails({ note, softDelete }) {
       {/* Delete Confirmation Modal */}
       <ConfirmModal
         isOpen={showConfirm}
-        confirmText={"Delete"}
+        confirmText={"삭제"}
         classes={"bg-red-500 hover:bg-red-600"}
-        title={"Move Note to Recycle Bin?"}
-        message={"Are you sure you want to move this note to the recycle bin?"}
+        title={"노트를 휴지통으로 이동할까요?"}
+        message={"이 노트를 휴지통으로 이동하시겠습니까?"}
         onCancel={() => setShowConfirm(false)}
         onConfirm={handleConfirmDelete}
       />

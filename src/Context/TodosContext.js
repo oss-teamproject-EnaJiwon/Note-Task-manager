@@ -1,10 +1,14 @@
 import { createContext, useContext } from "react";
 
+// 카테고리 목록 상수 정의
+export const TODO_CATEGORIES = ["업무", "개인", "공부", "기타"];
+
 export const TodoContext = createContext({
     todos: [
         {
             id: 1,
-            text: 'First Todo.',
+            title: 'First Todo.',
+            content:'This is the content for first todo.',
             isCompleted: false,
             isPinned: false,
             isDeleted: false,
@@ -29,5 +33,3 @@ export const TodoContext = createContext({
 export const UseTodo = () => {
     return useContext(TodoContext);
 }
-
-

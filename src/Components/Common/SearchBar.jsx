@@ -33,7 +33,7 @@ const SearchBar = forwardRef(function SearchBar({ placeholder, searchInput, setS
            backdrop-blur-md 
            placeholder:text-gray-700
            outline-none border-b-[2px] bg-gray-100
-           focus:bg-white focus:shadow-[0_3px_5px_rgba(105,73,193,0.6)]
+           focus:bg-white focus:shadow-[0_3px_5px_rgba(75,85,99,0.4)]
            transition-all duration-250 ease-in-out ${className}
         `}
                 placeholder={placeholder}
@@ -52,7 +52,7 @@ const SearchBar = forwardRef(function SearchBar({ placeholder, searchInput, setS
             absolute right-3 top-1/2 -translate-y-1/2
             text-gray-500 ${className}
             transition-all duration-300
-            p-1 rounded-full hover:bg-[#6949c1]/10
+            p-1 rounded-full hover:bg-gray-500/10
           `}
                 >
                     <IoClose className="text-lg cursor-pointer" />
@@ -63,7 +63,7 @@ const SearchBar = forwardRef(function SearchBar({ placeholder, searchInput, setS
             <div
                 className={`
           absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] w-[0%] 
-          bg-gradient-to-r from-[#6949c1] via-blue-400 to-blue-600
+          bg-gradient-to-r from-gray-400 via-gray-600 to-gray-400
           rounded-full transition-all duration-500 ease-in-out
           ${isFocused ? "w-[94%] max-[500px]:w-[87%]" : "w-0"}
         `}

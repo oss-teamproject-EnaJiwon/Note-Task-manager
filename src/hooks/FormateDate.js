@@ -2,31 +2,27 @@
 export function FormatDateShort(dateString) {
     const date = new Date(dateString);
 
-    if (isNaN(date)) return "Invalid date";
-
-    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
-        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    if (isNaN(date)) return "날짜 오류";
 
     const day = date.getDate();
-    const month = months[date.getMonth()];
+    const month = date.getMonth() + 1;
     const year = date.getFullYear();
 
-    return `${day} ${month} ${year}`;
+    return `${year}년 ${month}월 ${day}일`;
 }
 
 // Format short date
 export function FormatDate(dateString) {
     const date = new Date(dateString);
 
-    const options = {
-        day: '2-digit',
-        month: 'short',
+    if (isNaN(date)) return "날짜 오류";
+
+    return date.toLocaleString('ko-KR', {
         year: 'numeric',
+        month: 'long',
+        day: 'numeric',
         hour: 'numeric',
         minute: '2-digit',
         hour12: true,
-    };
-
-    return date.toLocaleString('en-US', options).replace(',', '');
+    });
 }
-

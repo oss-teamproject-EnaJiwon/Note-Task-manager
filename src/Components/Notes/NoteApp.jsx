@@ -20,7 +20,7 @@ function NoteApp() {
     const [debouncedSearch, setDebouncedSearch] = useState('');
     const [activeFolderView, setActiveFolderView] = useState(
         <div className="flex items-center gap-2 h-6">
-            <LuNotebook /> All Notes
+            <LuNotebook /> 전체 노트
         </div>
     );
 
@@ -123,18 +123,18 @@ function NoteApp() {
                 />
 
                 {/* Main Content */}
-                <div className="relative w-full lg:w-[80%] h-[95vh] bg-gray-100 dark:bg-[#1a1a22] rounded-tr-md rounded-br-md p-2 pb-9 flex flex-col items-center gap-2 max-[550px]:gap-3.5 overflow-hidden transition-colors duration-300">
+                <div className="relative w-full lg:w-[80%] h-[95vh] bg-[#F7F2EA] dark:bg-[#1a1a22] rounded-tr-md rounded-br-md p-2 pb-9 flex flex-col items-center gap-2 max-[550px]:gap-3.5 overflow-hidden transition-colors duration-300">
 
                     {/* Search Bar */}
                     <SearchBar
                         ref={searchInputRef}
-                        placeholder={'Search notes... (press / to focus)'}
+                        placeholder={'노트 검색... (/ 키로 바로 입력)'}
                         searchInput={searchInput} setSearchInput={setSearchInput}
-                        className='text-[#7d5dd3] hover:text-[#7d5dd3]'
+                        className='text-[#594437] hover:text-[#594437]'
                     />
 
                     {/* Folder Header */}
-                    <div className="flex items-center justify-center text-xs font-semibold h-6 text-white rounded px-3 cursor-pointer bg-[#7d5dd3]">
+                    <div className="flex items-center justify-center text-xs font-semibold h-6 text-white rounded px-3 cursor-pointer bg-[#594437]">
                         {activeFolderView}
                     </div>
 
@@ -145,11 +145,11 @@ function NoteApp() {
                     {/* Floating Add Button */}
                     <div
                         onClick={() => setIsFormOpen(true)}
-                        className="group absolute bottom-20 right-10 max-[550px]:right-6 bg-white rounded-full shadow-xl p-4 max-[550px]:p-4.5 cursor-pointer text-red-500 hover:scale-[1.1] hover:shadow-3xl transition-all duration-300 animate-fadeIn"
+                        className="group absolute bottom-20 right-10 max-[550px]:right-6 bg-white rounded-full shadow-xl p-4 max-[550px]:p-4.5 cursor-pointer text-[#594437] hover:scale-[1.1] hover:shadow-3xl transition-all duration-300 animate-fadeIn"
                     >
                         <FaRegPenToSquare className="text-xl" />
-                        <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#7d5dd3] rounded-md shadow-[0px_0px_8px_2px_rgba(93,64,177,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
-                            New Note <span className="opacity-70">(press N)</span>
+                        <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#594437] rounded-md shadow-[0px_0px_8px_2px_rgba(89,68,55,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
+                            New Note <span className="opacity-70">(N키를 누르세요.)</span>
                         </span>
                     </div>
 
@@ -157,7 +157,7 @@ function NoteApp() {
                     {!isSideBarOpen ? (
                         <FaBars
                             onClick={toggleSideBar}
-                            className="lg:hidden absolute top-4 left-3.5 text-xl max-[550px]:text-2xl text-[#6949c1] cursor-pointer animate-fadeIn"
+                            className="lg:hidden absolute top-4 left-3.5 text-xl max-[550px]:text-2xl text-[#594437] cursor-pointer animate-fadeIn"
                         />
                     ) : (
                         <RiCloseFill

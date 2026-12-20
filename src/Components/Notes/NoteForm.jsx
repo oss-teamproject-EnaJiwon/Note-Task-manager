@@ -84,7 +84,7 @@ function NoteForm({ selectedNote, closeForm }) {
                     />
                     <GiCheckMark
                         onClick={handleSave}
-                        className="cursor-pointer hover:scale-110 duration-200 text-2xl text-[#6949c1] dark:text-[#a78bfa] hover:text-purple-700 transition-all"
+                        className="cursor-pointer hover:scale-110 duration-200 text-2xl text-[#594437] dark:text-[#D4BFA5] hover:text-[#785F4B] transition-all"
                     />
                 </div>
 
@@ -92,17 +92,17 @@ function NoteForm({ selectedNote, closeForm }) {
                 <div className="flex items-center justify-between px-4 py-2">
                     <input
                         type="text"
-                        placeholder="Title..."
+                        placeholder="제목..."
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
-                        className="w-full bg-transparent px-3 py-1.5 rounded-md border-b-2 border-gray-300 dark:border-gray-600 outline-none focus:border-[#6949c1] dark:focus:border-[#a78bfa] text-lg font-semibold text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 transition-all duration-300"
+                        className="w-full bg-transparent px-3 py-1.5 rounded-md border-b-2 border-gray-300 dark:border-gray-600 outline-none focus:border-[#785F4B] dark:focus:border-[#D4BFA5] text-lg font-semibold text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 transition-all duration-300"
                         autoFocus
                         spellCheck="false"
                     />
                     <div className="relative ml-2">
                         <BsThreeDotsVertical
                             onClick={handleDetailsToggle}
-                            className={`cursor-pointer text-xl hover:scale-110 duration-200 hover:text-[#6949c1] dark:hover:text-[#a78bfa] ${isDetailsOpen ? "text-[#6949c1] dark:text-[#a78bfa]" : "text-gray-600 dark:text-gray-400"} transition-all`}
+                            className={`cursor-pointer text-xl hover:scale-110 duration-200 hover:text-[#594437] dark:hover:text-[#D4BFA5] ${isDetailsOpen ? "text-[#594437] dark:text-[#D4BFA5]" : "text-gray-600 dark:text-gray-400"} transition-all`}
                         />
                         {isDetailsOpen && (
                             <NoteDetails
@@ -116,11 +116,11 @@ function NoteForm({ selectedNote, closeForm }) {
 
                 {/* Content Area */}
                 <textarea
-                    placeholder="Take a note..."
+                    placeholder="노트를 입력하세요..."
                     value={content}
                     spellCheck="false"
                     onChange={(e) => setContent(e.target.value)}
-                    className="flex-1 m-4 mt-2 p-4 rounded-xl bg-white/50 dark:bg-white/5 border border-gray-200 dark:border-white/10 outline-none shadow-inner resize-none text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-[#6949c1]/40 dark:focus:ring-[#a78bfa]/40 transition-all duration-300"
+                    className="flex-1 m-4 mt-2 p-4 rounded-xl bg-white/50 dark:bg-white/5 border border-gray-200 dark:border-white/10 outline-none shadow-inner resize-none text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-[#A68B70]/40 dark:focus:ring-[#D4BFA5]/40 transition-all duration-300"
                 ></textarea>
             </div>
         </div>
